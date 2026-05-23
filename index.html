@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+  <title>SensiZone Pro • Sensibilidade FF</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    :root {
+      --bg-primary: #0a0c0f;
+      --bg-secondary: #14171c;
+      --bg-card: #1a1e24;
+      --bg-input: #20252d;
+      --text-primary: #f0f2f5;
+      --text-secondary: #b0b5be;
+      --accent: #d41e3c;
+      --accent-glow: rgba(212, 30, 60, 0.35);
+      --border: #2a2f38;
+      --success: #1ec491;
+      --gold: #e5b13b;
+      --grid-radius: 28px;
+      --shadow-card: 0 12px 28px rgba(0, 0, 0, 0.6);
+    }
+
+    body.light-mode {
+      --bg-primary: #f4f6fa;
+      --bg-secondary: #ffffff;
+      --bg-card: #ffffff;
+      --bg-input: #edf0f5;
+      --text-primary: #12161c;
+      --text-secondary: #3c4450;
+      --border: #dce1e8;
+      --accent-glow: rgba(212, 30, 60, 0.2);
+      --shadow-card: 0 12px 28px rgba(0, 0, 0, 0.08);
+    }
+
+    body {
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.3s ease, color 0.2s ease;
+      padding: 16px;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 480px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* login & main screens */
+    .screen {
+      display: none;
+      flex-direction: column;
+      gap: 20px;
+      width: 100%;
+    }
+
+    .screen.active {
+      display: flex;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border-radius: var(--grid-radius);
+      padding: 24px 20px;
+      box-shadow: var(--shadow-card);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(8px);
+    }
+
+    .logo-area {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .logo-icon {
+      font-size: 48px;
+      filter: drop-shadow(0 0 12px var(--accent-glow));
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      font-weight: 700;
+      font-size: 2.2rem;
+      letter-spacing: -0.5px;
+      background: linear-gradient(135deg, #ffffff 0%, #c0c6d0 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    body.light-mode h1 {
+      background: linear-gradient(135deg, #1a1e24 0%, #3a3f48 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .input-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-top: 12px;
+    }
+
+    label {
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    input {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 14px 18px;
+      font-size: 1rem;
+      color: var(--text-primary);
+      outline: none;
+      width: 100%;
+      transition: all 0.2s;
+      caret-color: var(--accent);
+    }
+
+    input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-glow);
+    }
+
+    /* teclado numérico customizado para senha */
+    .num-keyboard {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .key-btn {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px 0;
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.15s;
+      user-select: none;
+      background: #1e232b;
+    }
+    body.light-mode .key-btn {
+      background: #eef1f5;
+    }
+    .key-btn:active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: white;
+      transform: scale(0.94);
+    }
+    .key-btn.zero {
+      grid-column: span 1;
+    }
+
+    .btn {
+      background: var(--accent);
+      border: none;
+      border-radius: 30px;
+      padding: 16px 24px;
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: white;
+      cursor: pointer;
+      transition: 0.2s;
+      letter-spacing: 0.3px;
+      box-shadow: 0 8px 18px rgba(212, 30, 60, 0.3);
+      text-align: center;
+    }
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--border);
+      box-shadow: none;
+      color: var(--text-primary);
+    }
+    .btn:hover {
+      filter: brightness(1.1);
+    }
+
+    .error-msg {
+      color: #ff5e6b;
+      font-size: 0.85rem;
+      font-weight: 500;
+      margin-top: 4px;
+    }
+
+    .header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .profile-icon {
+      font-size: 2rem;
+      cursor: pointer;
+      background: var(--bg-input);
+      border-radius: 50%;
+      width: 48px;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: 0.2s;
+    }
+
+    .menu-dropdown {
+      position: absolute;
+      right: 16px;
+      top: 70px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 12px;
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+      z-index: 10;
+      box-shadow: 0 16px 30px rgba(0,0,0,0.7);
+    }
+    .menu-dropdown.show {
+      display: flex;
+    }
+
+    .chip-selector {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 10px 0;
+    }
+    .chip {
+      background: var(--bg-input);
+      padding: 10px 16px;
+      border-radius: 24px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+    .chip.selected {
+      background: var(--accent);
+      color: white;
+      border-color: var(--accent);
+    }
+
+    .sensi-result {
+      background: #0b0e12;
+      border-radius: 24px;
+      padding: 18px;
+      margin-top: 10px;
+      font-size: 0.95rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      background: var(--bg-input);
+    }
+
+    hr {
+      border-color: var(--border);
+      margin: 12px 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container" id="appContainer">
+    <!-- TELA LOGIN -->
+    <div id="loginScreen" class="screen active">
+      <div class="card">
+        <div class="logo-area">
+          <div class="logo-icon">🎯</div>
+          <h1>SensiZone</h1>
+          <p style="color: var(--text-secondary);">TK sensi • precisão profissional</p>
+        </div>
+        <div class="input-grid">
+          <div>
+            <label>👤 USUÁRIO</label>
+            <input type="text" id="usernameInput" placeholder="Nome de jogador" autocomplete="off">
+          </div>
+          <div>
+            <label>🔒 SENHA (apenas números)</label>
+            <input type="password" id="passwordInput" placeholder="••••••" inputmode="none" readonly onfocus="this.blur();">
+            <div class="num-keyboard" id="numKeyboard"></div>
+            <div id="loginError" class="error-msg"></div>
+          </div>
+          <button class="btn" id="loginBtn">Entrar • TK sensi</button>
+          <p style="font-size:0.75rem; color:var(--text-secondary); text-align:center;">Tentativas restantes: <span id="attemptLeft">5</span></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- TELA PRINCIPAL -->
+    <div id="mainScreen" class="screen">
+      <div class="header-row" style="position:relative;">
+        <div style="display: flex; gap:8px;">
+          <span style="font-weight:700; font-size:1.3rem;">SensiZone Pro</span>
+        </div>
+        <div class="profile-icon" id="profileIcon">👤</div>
+        <div class="menu-dropdown" id="profileMenu">
+          <div style="display:flex; align-items:center; gap:10px; cursor:pointer;" id="themeToggleBtn">
+            <span>🌓</span> <span id="themeLabel">Modo claro</span>
+          </div>
+          <div style="display:flex; align-items:center; gap:10px; cursor:pointer;" id="logoutBtn">
+            <span>🚪</span> Sair da conta
+          </div>
+        </div>
+      </div>
+
+      <!-- GUIA DE NAVEGAÇÃO -->
+      <div class="chip-selector" id="tabSelector">
+        <span class="chip selected" data-tab="sensiIA">🤖 Sensi IA</span>
+        <span class="chip" data-tab="sensiModelo">📱 Por modelo</span>
+        <span class="chip" data-tab="dicas">💡 Dicas Pro</span>
+      </div>
+
+      <!-- CONTEÚDO SENSIIA -->
+      <div id="tabSensiIA" class="card">
+        <h3 style="margin-bottom:10px;">Estilo de jogo</h3>
+        <div class="chip-selector" id="styleSelector">
+          <span class="chip" data-style="freestyle">🔥 Freestyle</span>
+          <span class="chip" data-style="proplayer">🏆 Pro Player</span>
+          <span class="chip" data-style="insta">📸 Insta Player</span>
+          <span class="chip" data-style="apostador">🎲 Apostador FF</span>
+          <span class="chip" data-style="cs">⚡ CS/RUSH</span>
+          <span class="chip" data-style="velocista">💨 Velocista</span>
+          <span class="chip" data-style="suporte">🛡️ Suporte</span>
+        </div>
+        <button class="btn" id="generateSensiIA" style="margin-top:12px;">Gerar Sensi IA (0-200)</button>
+        <div id="sensiIAResult" class="sensi-result" style="display:none;"></div>
+      </div>
+
+      <div id="tabSensiModelo" class="card" style="display:none;">
+        <h3>Modelo de celular (Brasil 2026)</h3>
+        <select id="phoneModelSelect" style="width:100%; padding:12px; border-radius:20px; background:var(--bg-input); color:var(--text-primary); border:1px solid var(--border); margin:10px 0;">
+          <!-- 50 modelos populares -->
+        </select>
+        <div class="chip-selector" id="modelStyleSelector">
+          <span class="chip" data-mstyle="freestyle">Freestyle</span>
+          <span class="chip" data-mstyle="proplayer">Pro Player</span>
+          <span class="chip" data-mstyle="rush">RUSH</span>
+          <span class="chip" data-mstyle="suporte">Suporte</span>
+        </div>
+        <button class="btn" id="generateModelSensi">Gerar sensi para aparelho</button>
+        <div id="modelSensiResult" class="sensi-result" style="display:none;"></div>
+      </div>
+
+      <div id="tabDicas" class="card" style="display:none;">
+        <h3>⚙️ Dicas profissionais</h3>
+        <div style="display:flex; flex-direction: column; gap:12px; margin-top:12px;">
+          <div class="card" style="padding:14px; background:var(--bg-input);">
+            <strong>📈 Aumentar FPS (celular fraco)</strong>
+            <p style="color:var(--text-secondary);">Ative "4x MSAA" em desenvolvedor, reduza resolução no game launcher e feche apps em segundo plano.</p>
+          </div>
+          <div class="card" style="padding:14px; background:var(--bg-input);">
+            <strong>🛠️ Otimização profissional</strong>
+            <p style="color:var(--text-secondary);">Limite processos em segundo plano para 2, use GLTools (root) e mantenha thermal moderado.</p>
+          </div>
+          <div class="card" style="padding:14px; background:var(--bg-input);">
+            <strong>🎯 Precisão de tiro</strong>
+            <p style="color:var(--text-secondary);">Treine o "arrasto curto", mantenha DPI entre 400-700 e use ponto vermelho fixo.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function() {
+      // ESTADO
+      const MAX_ATTEMPTS = 5;
+      let attemptsLeft = MAX_ATTEMPTS;
+      let currentUser = null;
+      let currentTheme = 'dark'; // dark | light
+      let selectedStyleIA = 'freestyle';
+      let selectedModelStyle = 'freestyle';
+
+      // Elementos DOM
+      const loginScreen = document.getElementById('loginScreen');
+      const mainScreen = document.getElementById('mainScreen');
+      const usernameInput = document.getElementById('usernameInput');
+      const passwordInput = document.getElementById('passwordInput');
+      const loginError = document.getElementById('loginError');
+      const attemptSpan = document.getElementById('attemptLeft');
+      const loginBtn = document.getElementById('loginBtn');
+      const profileIcon = document.getElementById('profileIcon');
+      const profileMenu = document.getElementById('profileMenu');
+      const themeToggleBtn = document.getElementById('themeToggleBtn');
+      const themeLabel = document.getElementById('themeLabel');
+      const logoutBtn = document.getElementById('logoutBtn');
+      const tabSelector = document.getElementById('tabSelector');
+      const styleSelector = document.getElementById('styleSelector');
+      const generateIABtn = document.getElementById('generateSensiIA');
+      const sensiIAResult = document.getElementById('sensiIAResult');
+      const phoneModelSelect = document.getElementById('phoneModelSelect');
+      const modelStyleSelector = document.getElementById('modelStyleSelector');
+      const generateModelBtn = document.getElementById('generateModelSensi');
+      const modelSensiResult = document.getElementById('modelSensiResult');
+
+      // Construir teclado numérico
+      function buildNumericKeyboard() {
+        const keyboard = document.getElementById('numKeyboard');
+        if (!keyboard) return;
+        keyboard.innerHTML = '';
+        for (let i = 1; i <= 9; i++) {
+          const btn = document.createElement('div');
+          btn.className = 'key-btn';
+          btn.textContent = i;
+          btn.addEventListener('click', (e) => appendDigit(i));
+          keyboard.appendChild(btn);
+        }
+        const zeroBtn = document.createElement('div');
+        zeroBtn.className = 'key-btn zero';
+        zeroBtn.textContent = '0';
+        zeroBtn.addEventListener('click', () => appendDigit('0'));
+        keyboard.appendChild(zeroBtn);
+        
+        const backBtn = document.createElement('div');
+        backBtn.className = 'key-btn';
+        backBtn.textContent = '⌫';
+        backBtn.addEventListener('click', () => {
+          passwordInput.value = passwordInput.value.slice(0, -1);
+        });
+        keyboard.appendChild(backBtn);
+      }
+
+      function appendDigit(digit) {
+        if (passwordInput.value.length < 6) {
+          passwordInput.value += digit;
+        }
+      }
+
+      // Inicializa tentativas
+      function updateAttemptDisplay() {
+        if (attemptSpan) attemptSpan.textContent = attemptsLeft;
+      }
+
+      // LOGIN
+      loginBtn.addEventListener('click', () => {
+        const username = usernameInput.value.trim();
+        const password = passwordInput.value.trim();
+        if (!username) {
+          loginError.textContent = 'Digite o nome de usuário.';
+          return;
+        }
+        if (!/^\d+$/.test(password)) {
+          loginError.textContent = 'Senha deve conter apenas números.';
+          return;
+        }
+        // Validação fixa: usuário "TK sensi" (case insensitive) e senha "21"
+        if (username.toLowerCase() === 'tk sensi' && password === '21') {
+          currentUser = username;
+          attemptsLeft = MAX_ATTEMPTS;
+          updateAttemptDisplay();
+          loginError.textContent = '';
+          passwordInput.value = '';
+          showMainScreen();
+        } else {
+          attemptsLeft--;
+          updateAttemptDisplay();
+          loginError.textContent = 'Usuário ou senha inválidos.';
+          passwordInput.value = '';
+          if (attemptsLeft <= 0) {
+            loginBtn.disabled = true;
+            loginError.textContent = 'Conta bloqueada. Reinicie o app.';
+            setTimeout(() => {
+              attemptsLeft = MAX_ATTEMPTS;
+              updateAttemptDisplay();
+              loginBtn.disabled = false;
+              loginError.textContent = '';
+            }, 10000);
+          }
+        }
+      });
+
+      function showMainScreen() {
+        loginScreen.classList.remove('active');
+        mainScreen.classList.add('active');
+        populatePhoneModels();
+        resetTabs();
+      }
+
+      // POPULAR 50 CELULARES (Brasil 2026)
+      function populatePhoneModels() {
+        const models = [
+          "Samsung Galaxy A54", "Samsung Galaxy S24", "Samsung Galaxy M54", "Motorola Edge 50", "Motorola Moto G84",
+          "Xiaomi Redmi Note 13", "Xiaomi Poco X6 Pro", "iPhone 15", "iPhone 16", "iPhone SE 4",
+          "Samsung Galaxy A15", "Samsung Galaxy S23 FE", "Motorola Moto G54", "Xiaomi 14", "Realme 12 Pro",
+          "Asus Zenfone 11", "LG K74", "Samsung Galaxy Z Flip6", "iPhone 14 Pro", "Xiaomi Redmi 12",
+          "Motorola Edge 40 Neo", "Samsung Galaxy A35", "Poco F6", "iPhone 13", "Samsung Galaxy M34",
+          "Xiaomi 13T", "Motorola Moto G24", "Realme C67", "Samsung Galaxy A25", "iPhone 12",
+          "Asus ROG Phone 8", "Xiaomi Black Shark 6", "Samsung Galaxy S22", "Motorola Edge 30 Fusion", "iPhone 11",
+          "Redmi Note 12S", "Poco M6 Pro", "Samsung Galaxy A05s", "LG Velvet 2", "iPhone XR",
+          "Motorola Moto G14", "Xiaomi 12 Lite", "Samsung Galaxy M14", "Realme Narzo 70", "iPhone 8 Plus",
+          "Asus Zenfone 9", "Samsung Galaxy A72", "Xiaomi Mi 11", "Motorola One 5G", "iPhone SE 2022"
+        ];
+        phoneModelSelect.innerHTML = models.map(m => `<option value="${m}">${m}</option>`).join('');
+      }
+
+      // TABS
+      function resetTabs() {
+        document.getElementById('tabSensiIA').style.display = 'block';
+        document.getElementById('tabSensiModelo').style.display = 'none';
+        document.getElementById('tabDicas').style.display = 'none';
+      }
+
+      tabSelector.addEventListener('click', (e) => {
+        if (e.target.classList.contains('chip')) {
+          document.querySelectorAll('#tabSelector .chip').forEach(c => c.classList.remove('selected'));
+          e.target.classList.add('selected');
+          const tab = e.target.dataset.tab;
+          document.getElementById('tabSensiIA').style.display = tab === 'sensiIA' ? 'block' : 'none';
+          document.getElementById('tabSensiModelo').style.display = tab === 'sensiModelo' ? 'block' : 'none';
+          document.getElementById('tabDicas').style.display = tab === 'dicas' ? 'block' : 'none';
+        }
+      });
+
+      // SELETOR DE ESTILO IA
+      styleSelector.addEventListener('click', (e) => {
+        if (e.target.classList.contains('chip')) {
+          document.querySelectorAll('#styleSelector .chip').forEach(c => c.classList.remove('selected'));
+          e.target.classList.add('selected');
+          selectedStyleIA = e.target.dataset.style;
+        }
+      });
+
+      modelStyleSelector.addEventListener('click', (e) => {
+        if (e.target.classList.contains('chip')) {
+          document.querySelectorAll('#modelStyleSelector .chip').forEach(c => c.classList.remove('selected'));
+          e.target.classList.add('selected');
+          selectedModelStyle = e.target.dataset.mstyle;
+        }
+      });
+
+      // GERADOR ALEATÓRIO COM LIMITES
+      function randomBetween(min, max) {
+        return Math.floor(Math.random() * (max - min + 1)) + min;
+      }
+
+      function generateSensiValues(style) {
+        let geral, pontoVermelho, doisX, quatroX, awn, tamanhoBotao, dpi;
+        switch(style) {
+          case 'freestyle':
+            geral = randomBetween(70, 150); pontoVermelho = randomBetween(20, 60); doisX = randomBetween(30, 70);
+            quatroX = randomBetween(50, 90); awn = randomBetween(30, 70); tamanhoBotao = randomBetween(25, 65); dpi = randomBetween(400, 700);
+            break;
+          case 'proplayer':
+            geral = randomBetween(90, 180); pontoVermelho = randomBetween(10, 40); doisX = randomBetween(40, 80);
+            quatroX = randomBetween(60, 100); awn = randomBetween(20, 60); tamanhoBotao = randomBetween(30, 75); dpi = randomBetween(500, 850);
+            break;
+          case 'insta':
+            geral = randomBetween(60, 130); pontoVermelho = randomBetween(30, 70); doisX = randomBetween(20, 60);
+            quatroX = randomBetween(40, 80); awn = randomBetween(40, 80); tamanhoBotao = randomBetween(20, 55); dpi = randomBetween(350, 650);
+            break;
+          case 'apostador':
+            geral = randomBetween(80, 170); pontoVermelho = randomBetween(15, 50); doisX = randomBetween(35, 75);
+            quatroX = randomBetween(55, 95); awn = randomBetween(25, 65); tamanhoBotao = randomBetween(28, 70); dpi = randomBetween(450, 800);
+            break;
+          case 'cs': case 'rush':
+            geral = randomBetween(100, 200); pontoVermelho = randomBetween(5, 30); doisX = randomBetween(45, 85);
+            quatroX = randomBetween(65, 110); awn = randomBetween(15, 50); tamanhoBotao = randomBetween(35, 85); dpi = randomBetween(500, 900);
+            break;
+          case 'velocista':
+            geral = randomBetween(110, 190); pontoVermelho = randomBetween(10, 35); doisX = randomBetween(50, 90);
+            quatroX = randomBetween(70, 110); awn = randomBetween(20, 55); tamanhoBotao = randomBetween(30, 80); dpi = randomBetween(550, 900);
+            break;
+          case 'suporte':
+            geral = randomBetween(50, 120); pontoVermelho = randomBetween(25, 65); doisX = randomBetween(25, 60);
+            quatroX = randomBetween(45, 85); awn = randomBetween(35, 75); tamanhoBotao = randomBetween(18, 50); dpi = randomBetween(300, 600);
+            break;
+          default: geral=80; pontoVermelho=30; doisX=40; quatroX=60; awn=40; tamanhoBotao=40; dpi=500;
+        }
+        return { geral, pontoVermelho, doisX, quatroX, awn, tamanhoBotao, dpi };
+      }
+
+      function displaySensi(resultDiv, values, extra='') {
+        resultDiv.style.display = 'grid';
+        resultDiv.innerHTML = `
+          <div><strong>Geral:</strong> ${values.geral}</div>
+          <div><strong>Ponto verm:</strong> ${values.pontoVermelho}</div>
+          <div><strong>2x:</strong> ${values.doisX}</div>
+          <div><strong>4x:</strong> ${values.quatroX}</div>
+          <div><strong>AWN:</strong> ${values.awn}</div>
+          <div><strong>Botão tiro:</strong> ${values.tamanhoBotao}</div>
+          <div><strong>DPI:</strong> ${values.dpi}</div>
+          <div style="grid-column:span 2; color:var(--accent);">${extra}</div>
+        `;
+      }
+
+      generateIABtn.addEventListener('click', () => {
+        const sensi = generateSensiValues(selectedStyleIA);
+        displaySensi(sensiIAResult, sensi, `Estilo: ${selectedStyleIA}`);
+      });
+
+      generateModelBtn.addEventListener('click', () => {
+        const model = phoneModelSelect.value;
+        const sensi = generateSensiValues(selectedModelStyle);
+        displaySensi(modelSensiResult, sensi, `📱 ${model} • ${selectedModelStyle}`);
+      });
+
+      // PERFIL MENU
+      profileIcon.addEventListener('click', (e) => {
+        e.stopPropagation();
+        profileMenu.classList.toggle('show');
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!profileMenu.contains(e.target) && e.target !== profileIcon) {
+          profileMenu.classList.remove('show');
+        }
+      });
+
+      themeToggleBtn.addEventListener('click', () => {
+        if (currentTheme === 'dark') {
+          document.body.classList.add('light-mode');
+          currentTheme = 'light';
+          themeLabel.textContent = 'Modo escuro';
+        } else {
+          document.body.classList.remove('light-mode');
+          currentTheme = 'dark';
+          themeLabel.textContent = 'Modo claro';
+        }
+      });
+
+      logoutBtn.addEventListener('click', () => {
+        currentUser = null;
+        mainScreen.classList.remove('active');
+        loginScreen.classList.add('active');
+        usernameInput.value = '';
+        passwordInput.value = '';
+        profileMenu.classList.remove('show');
+        attemptsLeft = MAX_ATTEMPTS;
+        updateAttemptDisplay();
+        loginBtn.disabled = false;
+        loginError.textContent = '';
+        // resetar seletores
+        document.querySelectorAll('#styleSelector .chip').forEach((c,i) => { if(i===0) c.classList.add('selected'); else c.classList.remove('selected'); });
+        selectedStyleIA = 'freestyle';
+      });
+
+      // Inicialização
+      buildNumericKeyboard();
+      updateAttemptDisplay();
+      // Marcar primeiro estilo como selecionado
+      document.querySelector('#styleSelector .chip[data-style="freestyle"]')?.classList.add('selected');
+      document.querySelector('#modelStyleSelector .chip[data-mstyle="freestyle"]')?.classList.add('selected');
+    })();
+  </script>
+</body>
+</html>
